@@ -60,3 +60,11 @@ Join our community of developers creating universal apps.
 npm install @reduxjs/toolkit react-redux
 npx expo install @react-native-async-storage/async-storage
 npx expo install @expo/vector-icons
+
+styles/theme.ts → colors and spacing
+styles/globalStyles.ts → reusable screen/layout styles
+components/common/ → reusable UI components
+features/ → Redux/state logic
+services/ → AsyncStorage/database logic
+hooks/ → logic that screens can reuse
+utils/ → small helper functions(validations)
