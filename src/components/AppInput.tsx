@@ -5,6 +5,7 @@ import {
   TextInputProps,
   View,
 } from "react-native";
+import { colors, spacing } from "../styles/theme";
 
 type AppInputProps = TextInputProps & {
   label?: string;
@@ -22,7 +23,7 @@ export default function AppInput({
 
       <TextInput
         style={[styles.input, error && styles.inputError]}
-        placeholderTextColor="#888888"
+        placeholderTextColor={colors.textSecondary}
         {...props}
       />
 
@@ -34,34 +35,34 @@ export default function AppInput({
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    marginBottom: 16,
+    marginBottom: spacing.lg,
   },
 
   label: {
-    color: "#F5F1E8",
+    color: colors.text,
     fontSize: 14,
     fontWeight: "600",
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
 
   input: {
-    backgroundColor: "#1E1E1E",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#333333",
+    borderColor: colors.border,
     borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    color: "#F5F1E8",
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    color: colors.text,
     fontSize: 16,
   },
 
   inputError: {
-    borderColor: "#D97745",
+    borderColor: colors.error,
   },
 
   error: {
-    color: "#D97745",
+    color: colors.error,
     fontSize: 12,
-    marginTop: 5,
+    marginTop: spacing.xs,
   },
 });
