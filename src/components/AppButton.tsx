@@ -5,6 +5,7 @@ import {
   Text,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { colors, spacing } from "../styles/theme";
 
 type AppButtonProps = {
   title: string;
@@ -34,14 +35,14 @@ export default function AppButton({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color="#F5F1E8" />
+        <ActivityIndicator color={colors.black} />
       ) : (
         <>
           {icon && (
             <Ionicons
               name={icon}
               size={20}
-              color="#F5F1E8"
+              color={colors.black}
             />
           )}
 
@@ -55,14 +56,14 @@ export default function AppButton({
 const styles = StyleSheet.create({
   button: {
     minHeight: 48,
-    backgroundColor: "#D97745",
+    backgroundColor: colors.primary,
     borderRadius: 10,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    gap: spacing.sm,
   },
 
   pressed: {
@@ -74,7 +75,7 @@ const styles = StyleSheet.create({
   },
 
   text: {
-    color: "#F5F1E8",
+    color: colors.black,
     fontSize: 16,
     fontWeight: "600",
   },
