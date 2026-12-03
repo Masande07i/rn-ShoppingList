@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -6,18 +6,28 @@ import {
   Text,
   View,
 } from "react-native";
+
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
-import ShoppingItemCard from "../components/ShoppingItemCard";
+import EditShoppingItemModal from "../components/shopping/EditShoppingItemModal";
+import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
+import { ShoppingItem } from "../types/shoppingItem";
 import { globalStyles } from "../styles/globalStyles";
 import { colors, spacing } from "../styles/theme";
 
 export default function HomeScreen() {
+  const [selectedItem, setSelectedItem] =
+    useState<ShoppingItem | null>(null);
+
+  const [editModalVisible, setEditModalVisible] =
+    useState(false);
+
   const {
     items,
     loading,
     loadItems,
     addItem,
+    editItem,
     deleteItem,
     togglePurchased,
   } = useShoppingList();
@@ -25,6 +35,20 @@ export default function HomeScreen() {
   useEffect(() => {
     loadItems();
   }, [loadItems]);
+
+  const handleEdit = (item: ShoppingItem) => {
+    setSelectedItem(item);
+    setEditModalVisible(true);
+  };
+
+  const handleCloseEdit = () => {
+    setEditModalVisible(false);
+    setSelectedItem(null);
+  };
+
+  const handleSaveEdit = (item: ShoppingItem) => {
+    editItem(item);
+  };
 
   return (
     <View style={globalStyles.screen}>
@@ -54,7 +78,7 @@ export default function HomeScreen() {
           <ShoppingItemCard
             item={item}
             onToggle={() => togglePurchased(item.id)}
-            onEdit={() => {}}
+            onEdit={() => handleEdit(item)}
             onDelete={() => deleteItem(item.id)}
           />
         )}
@@ -77,6 +101,13 @@ export default function HomeScreen() {
             </View>
           )
         }
+      />
+
+      <EditShoppingItemModal
+        visible={editModalVisible}
+        item={selectedItem}
+        onClose={handleCloseEdit}
+        onSave={handleSaveEdit}
       />
     </View>
   );
