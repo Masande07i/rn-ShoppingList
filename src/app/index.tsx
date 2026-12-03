@@ -18,6 +18,7 @@ export default function HomeScreen() {
     loading,
     loadItems,
     addItem,
+    deleteItem,
     togglePurchased,
   } = useShoppingList();
 
@@ -44,7 +45,8 @@ export default function HomeScreen() {
             <AddShoppingItemForm onSubmit={addItem} />
 
             <Text style={styles.itemCount}>
-              {items.length} {items.length === 1 ? "Item" : "Items"}
+              {items.length}{" "}
+              {items.length === 1 ? "Item" : "Items"}
             </Text>
           </>
         }
@@ -53,7 +55,7 @@ export default function HomeScreen() {
             item={item}
             onToggle={() => togglePurchased(item.id)}
             onEdit={() => {}}
-            onDelete={() => {}}
+            onDelete={() => deleteItem(item.id)}
           />
         )}
         ListEmptyComponent={
