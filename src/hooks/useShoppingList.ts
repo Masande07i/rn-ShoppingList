@@ -26,33 +26,33 @@ export const useShoppingList = () => {
   );
 
   const loadItems = useCallback(() => {
-    dispatch(loadShoppingList());
+    return dispatch(loadShoppingList());
   }, [dispatch]);
 
   const addItem = useCallback(
     (item: ShoppingItem) => {
-      dispatch(addShoppingItem(item));
+      return dispatch(addShoppingItem(item));
     },
     [dispatch]
   );
 
   const editItem = useCallback(
     (item: ShoppingItem) => {
-      dispatch(editShoppingItem(item));
+      return dispatch(editShoppingItem(item));
     },
     [dispatch]
   );
 
   const deleteItem = useCallback(
     (id: string) => {
-      dispatch(deleteShoppingItem(id));
+      return dispatch(deleteShoppingItem(id));
     },
     [dispatch]
   );
 
   const togglePurchased = useCallback(
     (id: string) => {
-      dispatch(toggleShoppingItem(id));
+      return dispatch(toggleShoppingItem(id));
     },
     [dispatch]
   );
