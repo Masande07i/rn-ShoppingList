@@ -61,6 +61,8 @@ npm install @reduxjs/toolkit react-redux
 npx expo install @react-native-async-storage/async-storage
 npx expo install @expo/vector-icons
 npx expo install jest-expo jest @testing-library/react-native
+npm install --save-dev @types/jest
+
 
 styles/theme.ts → colors and spacing
 styles/globalStyles.ts → reusable screen/layout styles
