@@ -9,7 +9,8 @@ import {
 
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
 import EditShoppingItemModal from "../components/EditShoppingItemModal";
-import ShoppingItemCard from "../components/ShoppingItemCard";
+import FeedbackMessage from "../components/common/FeedbackMessage";
+import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { ShoppingItem } from "../types/shoppingItem";
 import { globalStyles } from "../styles/globalStyles";
@@ -22,9 +23,14 @@ export default function HomeScreen() {
   const [editModalVisible, setEditModalVisible] =
     useState(false);
 
+  const [feedback, setFeedback] = useState<string | null>(
+    null
+  );
+
   const {
     items,
     loading,
+    error,
     loadItems,
     addItem,
     editItem,
@@ -35,6 +41,11 @@ export default function HomeScreen() {
   useEffect(() => {
     loadItems();
   }, [loadItems]);
+
+  const handleAdd = (item: ShoppingItem) => {
+    addItem(item);
+    setFeedback("Item added successfully");
+  };
 
   const handleEdit = (item: ShoppingItem) => {
     setSelectedItem(item);
@@ -48,6 +59,13 @@ export default function HomeScreen() {
 
   const handleSaveEdit = (item: ShoppingItem) => {
     editItem(item);
+    setFeedback("Item updated successfully");
+    handleCloseEdit();
+  };
+
+  const handleDelete = (id: string) => {
+    deleteItem(id);
+    setFeedback("Item deleted successfully");
   };
 
   return (
@@ -66,7 +84,22 @@ export default function HomeScreen() {
               Keep track of what you need
             </Text>
 
-            <AddShoppingItemForm onSubmit={addItem} />
+            {feedback && (
+              <View style={styles.feedback}>
+                <FeedbackMessage message={feedback} />
+              </View>
+            )}
+
+            {error && (
+              <View style={styles.feedback}>
+                <FeedbackMessage
+                  message={error}
+                  type="error"
+                />
+              </View>
+            )}
+
+            <AddShoppingItemForm onSubmit={handleAdd} />
 
             <Text style={styles.itemCount}>
               {items.length}{" "}
@@ -79,7 +112,7 @@ export default function HomeScreen() {
             item={item}
             onToggle={() => togglePurchased(item.id)}
             onEdit={() => handleEdit(item)}
-            onDelete={() => deleteItem(item.id)}
+            onDelete={() => handleDelete(item.id)}
           />
         )}
         ListEmptyComponent={
@@ -117,6 +150,10 @@ const styles = StyleSheet.create({
   content: {
     padding: spacing.xl,
     paddingBottom: spacing.xxxl,
+  },
+
+  feedback: {
+    marginTop: spacing.lg,
   },
 
   itemCount: {
