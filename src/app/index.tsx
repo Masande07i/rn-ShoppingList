@@ -10,7 +10,7 @@ import {
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
 import EditShoppingItemModal from "../components/EditShoppingItemModal";
 import FeedbackMessage from "../components/FeedbackMessage";
-import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
+import ShoppingItemCard from "../components/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { ShoppingItem } from "../types/shoppingItem";
 import { globalStyles } from "../styles/globalStyles";
