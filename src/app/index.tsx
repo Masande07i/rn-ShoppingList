@@ -8,7 +8,7 @@ import {
 } from "react-native";
 
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
-import EditShoppingItemModal from "../components/shopping/EditShoppingItemModal";
+import EditShoppingItemModal from "../components/EditShoppingItemModal";
 import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { ShoppingItem } from "../types/shoppingItem";
