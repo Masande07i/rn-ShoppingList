@@ -8,9 +8,9 @@ import {
 } from "react-native";
 
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
-import EditShoppingItemModal from "../components/EditShoppingItemModal";
-import FeedbackMessage from "../components/FeedbackMessage";
-import ShoppingItemCard from "../components/ShoppingItemCard";
+import EditShoppingItemModal from "../components/shopping/EditShoppingItemModal";
+import FeedbackMessage from "../components/common/FeedbackMessage";
+import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { ShoppingItem } from "../types/shoppingItem";
 import { globalStyles } from "../styles/globalStyles";
@@ -41,6 +41,18 @@ export default function HomeScreen() {
   useEffect(() => {
     loadItems();
   }, [loadItems]);
+
+  useEffect(() => {
+    if (!feedback) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setFeedback(null);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [feedback]);
 
   const handleAdd = (item: ShoppingItem) => {
     addItem(item);
