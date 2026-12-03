@@ -52,7 +52,7 @@ export default function HomeScreen() {
 
     const timer = setTimeout(() => {
       setFeedback(null);
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [feedback]);
