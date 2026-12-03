@@ -8,13 +8,18 @@ import {
 } from "react-native";
 
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
-import EditShoppingItemModal from "../components/EditShoppingItemModal";
-import FeedbackMessage from "../components/FeedbackMessage";
-import ShoppingItemCard from "../components/ShoppingItemCard";
+import EditShoppingItemModal from "../components/shopping/EditShoppingItemModal";
+import FeedbackMessage from "../components/common/FeedbackMessage";
+import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { ShoppingItem } from "../types/shoppingItem";
 import { globalStyles } from "../styles/globalStyles";
 import { colors, spacing } from "../styles/theme";
+
+type Feedback = {
+  message: string;
+  type: "success" | "error";
+};
 
 export default function HomeScreen() {
   const [selectedItem, setSelectedItem] =
@@ -23,14 +28,12 @@ export default function HomeScreen() {
   const [editModalVisible, setEditModalVisible] =
     useState(false);
 
-  const [feedback, setFeedback] = useState<string | null>(
-    null
-  );
+  const [feedback, setFeedback] =
+    useState<Feedback | null>(null);
 
   const {
     items,
     loading,
-    error,
     loadItems,
     addItem,
     editItem,
@@ -58,9 +61,15 @@ export default function HomeScreen() {
     try {
       await addItem(item).unwrap();
 
-      setFeedback("Item added successfully");
+      setFeedback({
+        message: "Item added successfully",
+        type: "success",
+      });
     } catch (error) {
-      setFeedback("Failed to add item");
+      setFeedback({
+        message: "Failed to add item",
+        type: "error",
+      });
     }
   };
 
@@ -78,10 +87,17 @@ export default function HomeScreen() {
     try {
       await editItem(item).unwrap();
 
-      setFeedback("Item updated successfully");
+      setFeedback({
+        message: "Item updated successfully",
+        type: "success",
+      });
+
       handleCloseEdit();
     } catch (error) {
-      setFeedback("Failed to update item");
+      setFeedback({
+        message: "Failed to update item",
+        type: "error",
+      });
     }
   };
 
@@ -89,9 +105,15 @@ export default function HomeScreen() {
     try {
       await deleteItem(id).unwrap();
 
-      setFeedback("Item deleted successfully");
+      setFeedback({
+        message: "Item deleted successfully",
+        type: "success",
+      });
     } catch (error) {
-      setFeedback("Failed to delete item");
+      setFeedback({
+        message: "Failed to delete item",
+        type: "error",
+      });
     }
   };
 
@@ -113,15 +135,9 @@ export default function HomeScreen() {
 
             {feedback && (
               <View style={styles.feedback}>
-                <FeedbackMessage message={feedback} />
-              </View>
-            )}
-
-            {error && (
-              <View style={styles.feedback}>
                 <FeedbackMessage
-                  message={error}
-                  type="error"
+                  message={feedback.message}
+                  type={feedback.type}
                 />
               </View>
             )}
