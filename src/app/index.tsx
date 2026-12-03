@@ -8,9 +8,9 @@ import {
 } from "react-native";
 
 import AddShoppingItemForm from "../components/AddShoppingItemForm";
-import EditShoppingItemModal from "../components/EditShoppingItemModal";
-import FeedbackMessage from "../components/FeedbackMessage";
-import ShoppingItemCard from "../components/ShoppingItemCard";
+import EditShoppingItemModal from "../components/shopping/EditShoppingItemModal";
+import FeedbackMessage from "../components/common/FeedbackMessage";
+import ShoppingItemCard from "../components/shopping/ShoppingItemCard";
 import { useShoppingList } from "../hooks/useShoppingList";
 import { ShoppingItem } from "../types/shoppingItem";
 import { globalStyles } from "../styles/globalStyles";
@@ -54,9 +54,14 @@ export default function HomeScreen() {
     return () => clearTimeout(timer);
   }, [feedback]);
 
-  const handleAdd = (item: ShoppingItem) => {
-    addItem(item);
-    setFeedback("Item added successfully");
+  const handleAdd = async (item: ShoppingItem) => {
+    try {
+      await addItem(item).unwrap();
+
+      setFeedback("Item added successfully");
+    } catch (error) {
+      setFeedback("Failed to add item");
+    }
   };
 
   const handleEdit = (item: ShoppingItem) => {
@@ -69,15 +74,25 @@ export default function HomeScreen() {
     setSelectedItem(null);
   };
 
-  const handleSaveEdit = (item: ShoppingItem) => {
-    editItem(item);
-    setFeedback("Item updated successfully");
-    handleCloseEdit();
+  const handleSaveEdit = async (item: ShoppingItem) => {
+    try {
+      await editItem(item).unwrap();
+
+      setFeedback("Item updated successfully");
+      handleCloseEdit();
+    } catch (error) {
+      setFeedback("Failed to update item");
+    }
   };
 
-  const handleDelete = (id: string) => {
-    deleteItem(id);
-    setFeedback("Item deleted successfully");
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteItem(id).unwrap();
+
+      setFeedback("Item deleted successfully");
+    } catch (error) {
+      setFeedback("Failed to delete item");
+    }
   };
 
   return (
