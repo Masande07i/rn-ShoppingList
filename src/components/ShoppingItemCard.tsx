@@ -1,3 +1,4 @@
+
 import {
   Pressable,
   StyleSheet,
@@ -30,6 +31,12 @@ export default function ShoppingItemCard({
     >
       <Pressable
         onPress={onToggle}
+        accessibilityRole="checkbox"
+        accessibilityState={{
+          checked: item.purchased,
+        }}
+        accessibilityLabel={`${item.name}, quantity ${item.quantity}`}
+        accessibilityHint="Double tap to change purchased status"
         style={({ pressed }) => [
           styles.checkbox,
           item.purchased && styles.checked,
@@ -51,6 +58,7 @@ export default function ShoppingItemCard({
             styles.name,
             item.purchased && styles.purchasedText,
           ]}
+          accessibilityRole="text"
         >
           {item.name}
         </Text>
@@ -63,6 +71,9 @@ export default function ShoppingItemCard({
       <View style={styles.actions}>
         <Pressable
           onPress={onEdit}
+          accessibilityRole="button"
+          accessibilityLabel={`Edit ${item.name}`}
+          accessibilityHint="Opens the edit item form"
           style={({ pressed }) => [
             styles.actionButton,
             pressed && styles.pressed,
@@ -77,6 +88,9 @@ export default function ShoppingItemCard({
 
         <Pressable
           onPress={onDelete}
+          accessibilityRole="button"
+          accessibilityLabel={`Delete ${item.name}`}
+          accessibilityHint="Removes this item from your shopping list"
           style={({ pressed }) => [
             styles.actionButton,
             pressed && styles.pressed,

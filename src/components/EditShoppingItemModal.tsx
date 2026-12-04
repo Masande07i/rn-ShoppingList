@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   Modal,
@@ -6,8 +7,8 @@ import {
   Text,
   View,
 } from "react-native";
-import AppButton from "./AppButton"
-import AppInput from "./AppInput";
+import AppButton from "../components/AppButton";
+import AppInput from "../components/AppInput";
 import { ShoppingItem } from "../types/shoppingItem";
 import {
   validateItemName,
@@ -78,14 +79,23 @@ export default function EditShoppingItemModal({
       transparent
       animationType="fade"
       onRequestClose={onClose}
+      accessibilityViewIsModal
     >
       <View style={styles.overlay}>
         <View style={styles.modal}>
           <View style={styles.header}>
-            <Text style={styles.title}>Edit Item</Text>
+            <Text
+              style={styles.title}
+              accessibilityRole="header"
+            >
+              Edit Item
+            </Text>
 
             <Pressable
               onPress={onClose}
+              accessibilityRole="button"
+              accessibilityLabel="Close edit item dialog"
+              accessibilityHint="Closes the edit form without saving changes"
               style={({ pressed }) => [
                 styles.closeButton,
                 pressed && styles.pressed,

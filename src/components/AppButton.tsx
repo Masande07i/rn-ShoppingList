@@ -28,6 +28,12 @@ export default function AppButton({
     <Pressable
       onPress={onPress}
       disabled={isDisabled}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={{
+        disabled: isDisabled,
+        busy: loading,
+      }}
       style={({ pressed }) => [
         styles.button,
         pressed && styles.pressed,

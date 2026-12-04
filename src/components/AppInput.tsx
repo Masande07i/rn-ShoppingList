@@ -19,15 +19,33 @@ export default function AppInput({
 }: AppInputProps) {
   return (
     <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && (
+        <Text style={styles.label}>
+          {label}
+        </Text>
+      )}
 
       <TextInput
         style={[styles.input, error && styles.inputError]}
         placeholderTextColor={colors.textSecondary}
+        accessibilityLabel={label || props.placeholder}
+        accessibilityRole="none"
+        accessibilityHint={error || undefined}
+        accessibilityState={{
+          disabled: props.editable === false,
+        }}
         {...props}
       />
 
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && (
+        <Text
+          style={styles.error}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          {error}
+        </Text>
+      )}
     </View>
   );
 }
