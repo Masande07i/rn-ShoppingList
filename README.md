@@ -1,73 +1,188 @@
-# Welcome to your Expo app 👋
+# React Native Shopping List App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Project image
 
-## Get started
+<img src="https://socialify.git.ci/Masande07i/rn-ShoppingList/image?language=1&owner=1&name=1&stargazers=1&theme=Light" alt="rn-ShoppingList" width="640" height="320" />
 
-1. Install dependencies
+## 1. Project Overview
 
-   ```bash
-   npm install
-   ```
+The Shopping List App is a mobile application developed using React Native and Expo. It allows users to manage their shopping lists by adding, editing, deleting and marking items as purchased.
 
-2. Start the app
+The application uses Redux Toolkit for state management and AsyncStorage to save shopping list data locally on the device. This ensures that shopping items remain available when the application is closed and reopened.
 
-   ```bash
-   npx expo start
-   ```
+## 2. Features
 
-In the output, you'll find options to open the app in a
+- Add new shopping items.
+- Specify the quantity of each item.
+- Edit existing item names and quantities.
+- Delete items from the shopping list.
+- Mark items as purchased or unpurchased using checkboxes.
+- Automatically save shopping list data using AsyncStorage.
+- Load previously saved items when the application starts.
+- Display success and error messages.
+- Validate item names and quantities.
+- Dark-themed user interface with a mustard/gold accent colour.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 3. Technologies Used
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+ Technology-- Purpose 
 
-## Get a fresh project
+ React Native - Building the mobile application 
+ Expo - Developing and running the application 
+ TypeScript - Providing type safety 
+ Expo Router - Managing application navigation 
+ Redux Toolkit - Managing shopping list state 
+ React Redux - Connecting React components to Redux 
+ AsyncStorage - Persisting shopping list data locally 
+ Jest - Running automated tests 
+ jest-expo - Configuring Jest for Expo 
+ React Native Testing Library - Supporting component testing 
 
-When you're ready, run:
+## 4. Application Structure
+
+The project is organised into reusable components and separate sections to make the code easier to maintain.
+
+- **app:** Contains the application screens and Expo Router layout.
+- **components:** Contains reusable interface components, including buttons, inputs, shopping item cards and forms.
+- **features:** Contains the Redux shopping list slice and state management logic.
+- **hooks:** Contains reusable shopping list hooks.
+- **services:** Contains AsyncStorage operations for saving and retrieving shopping items.
+- **store:** Contains the Redux store configuration and typed hooks.
+- **styles:** Contains global styles, colours and spacing.
+- **types:** Contains TypeScript type definitions.
+- **utils:** Contains validation and ID generation functions.
+- **src/_tests_:** Contains automated Redux tests.
+
+## 5. Installation and Setup
+
+### Prerequisites
+
+Before running the application, make sure you have installed:
+
+- Node.js
+- npm
+- Expo-compatible development environment
+- Android Studio or a physical mobile device with Expo Go
+
+### Clone the Repository
 
 ```bash
-npm run reset-project
+git clone https://github.com/Masande07i/rn-ShoppingList.git
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Navigate into the project directory:
 
-### Other setup steps
+```bash
+cd rn-ShoppingList
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Install Dependencies
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## 6. Running the Application
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Start the Expo development server:
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+You can then:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Scan the QR code using Expo Go on your mobile device.
+- Press `a` to open the application on an Android emulator.
+- Press `i` to open the application on an iOS simulator, where supported.
+
+## 7. Running Tests
+
+The application uses Jest to test Redux state management.
+
+Run the automated tests using:
+
+```bash
+npx jest
+```
+
+The tests verify:
+
+- Initial shopping list state.
+- Adding a shopping item.
+- Editing a shopping item.
+- Deleting a shopping item.
+- Toggling the purchased status of an item.
+
+## 8. User Guide
+
+### Adding an Item
+
+1. Open the application.
+2. Enter the shopping item name.
+3. Enter the quantity.
+4. Press the **Add Item** button.
+5. The new item will appear in your shopping list.
+
+### Editing an Item
+
+1. Find the item you want to update.
+2. Press its edit icon.
+3. Change the item name or quantity.
+4. Press **Save Changes**.
+
+### Deleting an Item
+
+1. Find the item you want to remove.
+2. Press its delete icon.
+3. The item will be removed from the shopping list.
+
+### Marking an Item as Purchased
+
+1. Find the item in your shopping list.
+2. Press its checkbox.
+3. The item will be marked as purchased.
+4. Press the checkbox again to mark it as unpurchased.
+
+### Saving Shopping List Data
+
+Shopping list data is automatically saved using AsyncStorage. Previously saved items are loaded when the application is reopened.
+
+## 9. Error Handling and Validation
+
+The application validates user input before adding or editing items.
+
+- Item names cannot be empty.
+- Item names must contain at least two characters.
+- Quantities must be entered.
+- Quantities must be positive whole numbers.
+
+Success and error messages are displayed to provide feedback when users perform actions.
+
+## 10. Developer Notes
+
+The application uses Redux Toolkit to manage the shopping list state. Asynchronous actions handle loading, adding, editing, deleting and updating purchased items.
+
+AsyncStorage is used as local storage, while reusable components and hooks help keep the application organised and maintainable.
+
+---
+
+**Project:** React Native Shopping List App  
+**Task:** Task 4 – React Native Shopping List App  
+**State Management:** Redux Toolkit  
+**Storage:** AsyncStorage
 
 
-
+```
 npm install @reduxjs/toolkit react-redux
 npx expo install @react-native-async-storage/async-storage
 npx expo install @expo/vector-icons
 npx expo install jest-expo jest @testing-library/react-native
 npm install --save-dev @types/jest
-
-
 styles/theme.ts → colors and spacing
 styles/globalStyles.ts → reusable screen/layout styles
 components/common/ → reusable UI components
 features/ → Redux/state logic
 services/ → AsyncStorage/database logic
 hooks/ → logic that screens can reuse
-utils/ → small helper functions(validations)
+utils/ → small helper functions(validations)```
